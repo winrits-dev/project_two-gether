@@ -1,0 +1,43 @@
+{
+  "name": "two-gether",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "emulators": "sh scripts/with-java.sh firebase emulators:start --project demo-two-gether",
+    "test:rules": "sh scripts/with-java.sh firebase emulators:exec --only firestore --project demo-two-gether \"vitest run tests/rules.test.ts\"",
+    "e2e": "node tests/e2e/full.mjs",
+    "e2e:bounds": "node tests/e2e/layout-bounds.mjs"
+  },
+  "dependencies": {
+    "browser-image-compression": "^2.0.2",
+    "canvas-confetti": "^1.9.4",
+    "firebase": "^13.5.1",
+    "framer-motion": "^15.0.3",
+    "html-to-image": "^2.2.5",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.95.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.4.0",
+    "firebase-tools": "^16.0.1",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

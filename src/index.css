@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Warm Cream Scrapbook (default). Dark = Espresso Night, follows the OS unless data-theme overrides. */
+:root {
+  --canvas: #FAF6F0; --card: #FFFFFF; --ink: #2B2623; --muted: #655C54;
+  --sage: #8FA998; --terracotta: #D9826C; --butter: #F4D37B; --lavender: #C5B4E3;
+  --line: rgba(43, 38, 35, 0.08); --shadow-soft: 0 8px 30px rgba(43, 38, 35, 0.06);
+  --edge: rgba(43, 38, 35, 0.32); --tray: #F6F0E6; --on-accent: #2B2623;
+  --danger: #B42318; --sidebar: 16rem;
+  --shadow-pop: 0 14px 36px rgba(43, 38, 35, 0.20), 0 2px 8px rgba(43, 38, 35, 0.10); /* menus and popovers: clearly lifted off the page */
+}
+:root[data-sidebar="rail"] { --sidebar: 4.5rem; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #1E1B18; --card: #2A2521; --ink: #F5EFE6; --muted: #A89E93;
+    --sage: #9DB8A6; --terracotta: #E49580; --butter: #E6C463; --lavender: #B8A4DA;
+    --line: rgba(245, 239, 230, 0.1); --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --edge: rgba(245, 239, 230, 0.34); --tray: #37322D;
+    --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --canvas: #1E1B18; --card: #2A2521; --ink: #F5EFE6; --muted: #A89E93;
+  --sage: #9DB8A6; --terracotta: #E49580; --butter: #E6C463; --lavender: #B8A4DA;
+  --line: rgba(245, 239, 230, 0.1); --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --edge: rgba(245, 239, 230, 0.34); --tray: #37322D;
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Couple themes (stored on the shared review). cream-sage is the default and follows the device's dark mode. */
+:root[data-theme="espresso-gold"] {
+  --canvas: #1E1B18; --card: #2A2521; --ink: #F5EFE6; --muted: #B3A99D;
+  --sage: #9DB8A6; --terracotta: #E6B94A; --butter: #F4D37B; --lavender: #B8A4DA;
+  --line: rgba(245, 239, 230, 0.1); --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --edge: rgba(245, 239, 230, 0.36); --tray: #37322D;
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="lavender-cloud"] {
+  --canvas: #F4F0FA; --card: #FFFFFF; --ink: #2B2640; --muted: #5F5A75;
+  --sage: #9CC4B2; --terracotta: #B39CE6; --butter: #F4D37B; --lavender: #D6C9F2;
+  --line: rgba(43, 38, 64, 0.08); --shadow-soft: 0 8px 30px rgba(43, 38, 64, 0.08);
+  --edge: rgba(43, 38, 64, 0.32); --tray: #EEE8F8; --on-accent: #2B2640;
+}
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --danger: #F29B92; } }
+:root[data-theme="dark"], :root[data-theme="espresso-gold"] { --danger: #F29B92; }
+
+@theme inline {
+  --color-canvas: var(--canvas); --color-card: var(--card); --color-ink: var(--ink);
+  --color-muted: var(--muted); --color-sage: var(--sage); --color-terracotta: var(--terracotta);
+  --color-butter: var(--butter); --color-lavender: var(--lavender); --color-line: var(--line);
+  --color-danger: var(--danger); --color-edge: var(--edge); --color-tray: var(--tray); --color-on-accent: var(--on-accent);
+  --shadow-card: var(--shadow-soft);
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+body {
+  margin: 0; min-height: 100dvh; background-color: var(--canvas); color: var(--ink);
+  font-family: var(--font-sans);
+  /* paper grain */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+button, input { font: inherit; }
+/* 3px ink ring: 13.9:1 on cream (the old lavender ring was 1.8:1). */
+/* Inset, so the ring never reaches the neighbouring button or label (sidebar rows, chips, icon buttons). Only for keyboard focus. */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offset: 2px; }
+/* Tailwind v4 stops showing a pointer on buttons; restore it, and drop the 300ms tap delay. */
+button:not(:disabled), [role="button"], [role="radio"], [role="checkbox"], [role="tab"], select, summary, label[for] { cursor: pointer; }
+a, button, input, select, textarea, [role="radio"], [role="checkbox"], [role="tab"] { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+/* Scrollbars: thin and quiet, tinted from the theme's ink so every theme (and dark mode) gets a matching one. */
+:root { --scrollbar-thumb: color-mix(in srgb, var(--ink) 24%, transparent); --scrollbar-thumb-hover: color-mix(in srgb, var(--ink) 42%, transparent); }
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { border-radius: 9999px; border: 2px solid transparent; background: var(--scrollbar-thumb) padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover) padding-box; }
+/* Quiet scroll area: the bar only appears while the pointer is over it (lists, drawers, the sidebar). */
+.scroll-quiet:not(:hover):not(:focus-within) { scrollbar-color: transparent transparent; }
+.scroll-quiet:not(:hover):not(:focus-within)::-webkit-scrollbar-thumb { background: transparent; }
+.hide-scroll { scrollbar-width: none; }
+.hide-scroll::-webkit-scrollbar { display: none; }
+
+/* Presentation Mode: a new slide fades in. Opacity only: the slide's inline transform is its fit-to-screen scale, and a keyframe transform would override it (slide starts small, then jumps). */
+@keyframes tg-slide-in { from { opacity: 0; } to { opacity: 1; } }
+.tg-slide-in { animation: tg-slide-in .25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .tg-slide-in { animation: none; } }
