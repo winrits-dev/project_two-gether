@@ -1,1 +1,8 @@
-{ "projects": { "default": "demo-two-gether" } }
+{
+  "projects": {
+    "default": "demo-two-gether",
+    "prod": "project-two-gether"
+  },
+  "targets": {},
+  "etags": {}
+}
